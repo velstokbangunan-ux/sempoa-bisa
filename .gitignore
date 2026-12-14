@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.local
+.vite
+*.log
+public/Sempoa SIP Educational Login.png
+public/login-art.webp
