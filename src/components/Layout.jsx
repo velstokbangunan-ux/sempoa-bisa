@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import { LayoutDashboard, ShieldCheck, Users, UserCog, CalendarDays, ClipboardCheck, GraduationCap, Wallet, Receipt, BookOpenCheck, Bell, Settings, LogOut, Menu, X } from 'lucide-react'
+import { LayoutDashboard, ShieldCheck, Users, UserCog, CalendarDays, ClipboardCheck, GraduationCap, Wallet, Receipt, BookOpenCheck, Bell, Settings, LogOut, Menu, X, Newspaper, Images } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { Avatar } from './ui'
 import ProfileModal from './ProfileModal'
@@ -8,13 +8,13 @@ import ProfileModal from './ProfileModal'
 export const MENU = {
   admin: [['/', 'Dashboard'], ['/siswa', 'Data Siswa'], ['/coach', 'Data Coach'], ['/user', 'Data User'], ['/kelompok', 'Kelompok dan Jadwal'],
     ['/absensi', 'Absensi Kehadiran'], ['/level', 'Level dan Ujian'], ['/pembayaran', 'Pembayaran'], ['/laporan-bayar', 'Laporan Pembayaran'],
-    ['/laporan-belajar', 'Laporan Belajar'], ['/notifikasi', 'Notifikasi Sertifikat'], ['/pengaturan', 'Pengaturan']],
+    ['/laporan-belajar', 'Laporan Belajar'], ['/notifikasi', 'Notifikasi Sertifikat'], ['/kelola-kegiatan', 'Kegiatan'], ['/kelola-galeri', 'Galeri'], ['/pengaturan', 'Pengaturan']],
   owner: [['/', 'Dashboard'], ['/siswa', 'Data Siswa'], ['/coach', 'Data Coach'], ['/kelompok', 'Kelompok dan Jadwal'],
-    ['/laporan-bayar', 'Laporan Pembayaran'], ['/laporan-belajar', 'Laporan Belajar'], ['/notifikasi', 'Notifikasi Sertifikat'], ['/pengaturan', 'Pengaturan']],
+    ['/laporan-bayar', 'Laporan Pembayaran'], ['/laporan-belajar', 'Laporan Belajar'], ['/notifikasi', 'Notifikasi Sertifikat'], ['/kelola-kegiatan', 'Kegiatan'], ['/kelola-galeri', 'Galeri'], ['/pengaturan', 'Pengaturan']],
   coach: [['/', 'Dashboard'], ['/siswa', 'Data Siswa'], ['/kelompok', 'Kelompok dan Jadwal'],
     ['/absensi', 'Absensi Kehadiran'], ['/level', 'Level dan Ujian'], ['/pembayaran', 'Pembayaran']],
 }
-const ICON = { '/': LayoutDashboard, '/siswa': Users, '/coach': UserCog, '/user': ShieldCheck, '/kelompok': CalendarDays, '/absensi': ClipboardCheck, '/level': GraduationCap,
+const ICON = { '/': LayoutDashboard, '/siswa': Users, '/coach': UserCog, '/user': ShieldCheck, '/kelola-kegiatan': Newspaper, '/kelola-galeri': Images, '/kelompok': CalendarDays, '/absensi': ClipboardCheck, '/level': GraduationCap,
   '/pembayaran': Wallet, '/laporan-bayar': Receipt, '/laporan-belajar': BookOpenCheck, '/notifikasi': Bell, '/pengaturan': Settings }
 
 export default function Layout({ profile, onProfile, children }) {
@@ -37,7 +37,7 @@ export default function Layout({ profile, onProfile, children }) {
         <div className="min-h-0 flex-1 overflow-y-auto" onScroll={(e) => setFade(Math.min(e.currentTarget.scrollTop / 64, 1))}>
         <div className="flex h-20 items-center justify-between px-5 text-white" style={{ opacity: 1 - fade }}>
           <span className="flex items-center gap-2.5">
-            <img src="/logo.webp" alt="Sempoa Bisa" className="h-8 w-auto" />
+            <img src="/logo.webp" alt="Sempoa Bisa" className="h-14 w-auto" />
             <span className="font-heading text-base font-bold leading-tight">Sempoa Bisa</span>
           </span>
           <button className="md:hidden" aria-label="Tutup menu" onClick={() => setOpen(false)}><X size={20} /></button>

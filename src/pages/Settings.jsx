@@ -33,13 +33,13 @@ export default function Settings() {
       {msg.text && <p className={`rounded-lg p-3 font-semibold ${msg.bad ? 'bg-red-50 text-danger' : 'bg-brand/10'}`}>{msg.text}</p>}
       <form onSubmit={saveFee} className="space-y-3 rounded-xl border border-line bg-white p-5">
         <h2 className="text-lg font-bold">Biaya Bulanan</h2>
-        <Field label="Nominal per bulan"><input className={input} type="number" min="1000" step="1000" value={fee} onChange={(e) => setFee(e.target.value)} required /></Field>
+        <Field label="Nominal per bulan"><input className={input} type="number" min="1" step="1000" value={fee} onChange={(e) => setFee(e.target.value)} required /></Field>
         {since && <p className="text-sm text-muted">Berlaku sejak {tgl(since)}. Nominal tercatat pada setiap tagihan sehingga perubahan tidak memengaruhi tagihan yang sudah terbit. Jatuh tempo setiap tanggal 20.</p>}
         <button className={primary}><Save size={16} />Simpan Biaya</button>
       </form>
       <div className="space-y-3 rounded-xl border border-line bg-white p-5">
         <h2 className="text-lg font-bold">Penerbitan Tagihan</h2>
-        <p className="text-sm text-muted">Tagihan diterbitkan untuk siswa aktif yang telah memiliki kelompok, satu tagihan per siswa setiap bulan. Siswa yang sudah memiliki tagihan pada bulan berjalan tidak diterbitkan ulang. </p>
+        <p className="text-sm text-muted">Tagihan diterbitkan untuk siswa aktif yang telah memiliki kelompok, satu tagihan per siswa setiap bulan. Siswa yang sudah memiliki tagihan pada bulan berjalan tidak diterbitkan ulang. Penerbitan otomatis setiap tanggal 1 memerlukan pg_cron (lihat <code>06_tahap5.sql</code>); tombol ini digunakan untuk penerbitan manual.</p>
         <button className={primary} onClick={issue}><FilePlus size={16} />Terbitkan Tagihan Bulan Ini</button>
       </div>
       <div>
