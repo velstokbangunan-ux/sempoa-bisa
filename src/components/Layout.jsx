@@ -37,7 +37,7 @@ export default function Layout({ profile, onProfile, children }) {
         <div className="min-h-0 flex-1 overflow-y-auto" onScroll={(e) => setFade(Math.min(e.currentTarget.scrollTop / 64, 1))}>
         <div className="flex h-20 items-center justify-between px-5 text-white" style={{ opacity: 1 - fade }}>
           <span className="flex items-center gap-2.5">
-            <img src="/logo.webp" alt="Sempoa Bisa" className="h-14 w-auto" />
+            <img src="/logo.webp" alt="Sempoa Bisa" className="h-8 w-auto" />
             <span className="font-heading text-base font-bold leading-tight">Sempoa Bisa</span>
           </span>
           <button className="md:hidden" aria-label="Tutup menu" onClick={() => setOpen(false)}><X size={20} /></button>
