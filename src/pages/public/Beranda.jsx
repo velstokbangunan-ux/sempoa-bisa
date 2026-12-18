@@ -104,7 +104,7 @@ export default function Beranda() {
               <div className="marquee-track">
                 {[...jalan, ...jalan].map((f, i) => (
                   <figure key={i} className="shrink-0 pr-4" aria-hidden={i >= jalan.length}>
-                    <img src={f.src} alt={i < jalan.length ? f.alt : ''} className="aspect-[3/2] w-56 rounded-xl object-cover shadow-md sm:w-64" />
+                    <img src={f.src} alt={i < jalan.length ? f.alt : ''} className="block aspect-[3/2] w-56 rounded-xl object-cover shadow-md sm:w-64" />
                     {f.caption && <figcaption className="mt-2 w-56 truncate text-sm font-semibold sm:w-64">{f.caption}</figcaption>}
                   </figure>
                 ))}
