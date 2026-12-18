@@ -42,11 +42,11 @@ function useRows(table, order) {
 }
 const tglIndo = (d) => (d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '')
 
-function Lightbox({ onClose, children }) {
+function Lightbox({ onClose, fit, children }) {
   useEffect(() => { const f = (e) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f) }, [])
   return (
     <div className="anim-fade fixed inset-0 z-50 grid place-items-center bg-[#0B2F7A]/70 p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" className="anim-pop relative max-h-[92vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+      <div role="dialog" aria-modal="true" className={`anim-pop relative max-h-[92vh] overflow-auto rounded-2xl bg-white shadow-2xl ${fit ? 'w-fit max-w-[92vw]' : 'w-full max-w-3xl'}`} onClick={(e) => e.stopPropagation()}>
         <button className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-[#0B2F7A] shadow" aria-label="Tutup" onClick={onClose}><X size={18} /></button>
         {children}
       </div>
@@ -65,14 +65,14 @@ export function Kegiatan() {
       <div className="flex flex-wrap gap-4">
         {rows?.map((a, i) => (
           <Reveal key={a.id} delay={(i % 4) * 80} className="w-[calc(50%-0.5rem)] sm:w-64"><button onClick={() => setOpen(a)} className="group block h-full w-full overflow-hidden rounded-2xl border border-[#e3eefb] bg-white text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            {a.photo_url ? <img src={a.photo_url} alt={a.title} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <div className="aspect-[3/2] w-full bg-[#e6f2ff]" />}
+            {a.photo_url ? <img src={a.photo_url} alt={a.title} loading="lazy" className="block aspect-[3/2] w-full object-cover transition-transform duration-500 group-hover:scale-105" /> : <div className="aspect-[3/2] w-full bg-[#e6f2ff]" />}
             <div className="p-4"><h2 className="font-heading text-base font-bold">{a.title}</h2>{a.activity_date && <p className="mt-1 text-xs text-[#0B2F7A]/70">{tglIndo(a.activity_date)}</p>}<p className="mt-2 text-xs font-semibold text-[#1573E6]">Lihat deskripsi</p></div>
           </button></Reveal>
         ))}
       </div>
       {open && (
         <Lightbox onClose={() => setOpen(null)}>
-          {open.photo_url && <img src={open.photo_url} alt={open.title} className="max-h-[50vh] w-full object-cover" />}
+          {open.photo_url && <img src={open.photo_url} alt={open.title} className="block max-h-[50vh] w-full object-cover" />}
           <div className="p-6"><h2 className="font-heading text-xl font-bold">{open.title}</h2>{open.activity_date && <p className="mt-1 text-sm text-[#0B2F7A]/70">{tglIndo(open.activity_date)}</p>}<p className="mt-4 whitespace-pre-line leading-7 text-[#0B2F7A]/90">{open.description}</p></div>
         </Lightbox>
       )}
@@ -87,9 +87,9 @@ export function Galeri() {
       {error && <Kosong>Galeri belum dapat dimuat.</Kosong>}
       {rows && !rows.length && <Kosong>Belum ada foto di galeri.</Kosong>}
       <div className="flex flex-wrap gap-4">
-        {rows?.map((g, i) => <Reveal key={g.id} delay={(i % 4) * 80} className="w-[calc(50%-0.5rem)] sm:w-64"><button onClick={() => setOpen(g)} className="block w-full overflow-hidden rounded-xl shadow-md"><img src={g.photo_url} alt={g.caption || 'Dokumentasi kegiatan'} loading="lazy" className="aspect-[3/2] w-full object-cover transition-transform duration-300 hover:scale-105" /></button></Reveal>)}
+        {rows?.map((g, i) => <Reveal key={g.id} delay={(i % 4) * 80} className="w-[calc(50%-0.5rem)] sm:w-64"><button onClick={() => setOpen(g)} className="block w-full overflow-hidden rounded-xl shadow-md"><img src={g.photo_url} alt={g.caption || 'Dokumentasi kegiatan'} loading="lazy" className="block aspect-[3/2] w-full object-cover transition-transform duration-300 hover:scale-105" /></button></Reveal>)}
       </div>
-      {open && <Lightbox onClose={() => setOpen(null)}><img src={open.photo_url} alt={open.caption || 'Dokumentasi kegiatan'} className="max-h-[75vh] w-full object-contain" />{open.caption && <p className="p-5 text-center">{open.caption}</p>}</Lightbox>}
+      {open && <Lightbox fit onClose={() => setOpen(null)}><img src={open.photo_url} alt={open.caption || 'Dokumentasi kegiatan'} className="block max-h-[80vh] max-w-full object-contain" />{open.caption && <p className="px-5 py-3 text-center text-sm">{open.caption}</p>}</Lightbox>}
     </Isi></main>)
 }
 
