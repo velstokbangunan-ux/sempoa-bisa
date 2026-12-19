@@ -35,7 +35,6 @@ export default function Notifications() {
             ? n.status === 'Baru' && <div className="flex gap-2"><button className={btn} onClick={() => act(n, true)}><Check size={16} />Setujui</button><button className={btn} onClick={() => act(n, false)}><X size={16} />Tolak</button></div>
             : NEXT[n.status] && <button className={btn} onClick={() => act(n)}><Check size={16} />Tandai {NEXT[n.status]}</button>,
         ]])} />
-      <p className="text-sm text-muted">Sertifikat disiapkan dan diserahkan oleh Owner di luar aplikasi. Status pada halaman ini mencatat tahapan proses hingga sertifikat diserahkan.</p>
     </div>
   )
 }
