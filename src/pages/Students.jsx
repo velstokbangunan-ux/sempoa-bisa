@@ -36,11 +36,11 @@ export default function Students({ profile }) {
       {error && <p className="font-semibold text-danger">{error}</p>}
       <Table loading={loading} head={['Nama', 'Usia', 'Level', 'Kelompok', 'Wali', 'Status']}
         rows={list.filter((s) => s.name.toLowerCase().includes(q.toLowerCase())).map((s) => [s.id,
-          [s.name, `${age(s.birth_date)} th`, <Badge tone={LTONE[s.level]}>{LEVEL[s.level]}</Badge>, s.groups?.name ?? (s.status === 'Aktif' ? 'Menunggu kelompok' : '-'), s.guardian, ['Aktif', 'Cuti', 'Berhenti'].includes(s.status)
-            ? <StatusButton label="Ubah status" onClick={(e) => { e.stopPropagation(); setStatusFor(s) }}><Badge>{s.status}</Badge></StatusButton>
+          [s.name, `${age(s.birth_date)} th`, <Badge tone={LTONE[s.level]}>{LEVEL[s.level]}</Badge>, s.groups?.name ?? (s.status === 'Aktif' ? 'Menunggu kelompok' : '-'), s.guardian, (['Aktif', 'Cuti', 'Berhenti'].includes(s.status) || (owner && s.status === 'Menunggu persetujuan'))
+            ? <StatusButton label={s.status === 'Menunggu persetujuan' ? 'Proses persetujuan' : 'Ubah status'} onClick={(e) => { e.stopPropagation(); setStatusFor(s) }}><Badge>{s.status}</Badge></StatusButton>
             : <Badge>{s.status}</Badge>],
           () => setEdit(s)])} />
-      {statusFor && <StatusDialog student={statusFor} onClose={() => setStatusFor(null)} onDone={() => { setStatusFor(null); load() }} />}
+      {statusFor && (statusFor.status === 'Menunggu persetujuan' ? <AgeDialog student={statusFor} onClose={() => setStatusFor(null)} onDone={() => { setStatusFor(null); load() }} /> : <StatusDialog student={statusFor} onClose={() => setStatusFor(null)} onDone={() => { setStatusFor(null); load() }} />)}
       {edit && <StudentForm student={edit} profile={profile} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); load() }} />}
     </div>
   )
@@ -148,6 +148,31 @@ function StatusDialog({ student: s, onClose, onDone }) {
         <button className={activate ? primary : danger} disabled={busy} onClick={submit}>
           {busy ? <><Spinner />Memproses…</> : activate ? <><UserCheck size={16} />Ya, aktifkan</> : <><UserX size={16} />Ya, nonaktifkan</>}
         </button>
+      </div>
+    </Modal>
+  )
+}
+
+// persetujuan siswa di bawah 3 tahun: Setujui atau Tolak
+function AgeDialog({ student: s, onClose, onDone }) {
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function decide(ok) {
+    setBusy(true)
+    const { error } = await supabase.rpc('decide_student_age', { p_student: s.id, p_ok: ok })
+    setBusy(false)
+    if (error) setError(error.message); else onDone()
+  }
+
+  return (
+    <Modal title={`Persetujuan ${s.name}`}>
+      <p className="text-sm text-muted">Siswa berusia di bawah 3 tahun sehingga memerlukan persetujuan Owner. Bila disetujui, siswa berstatus Aktif dan dapat ditempatkan ke kelompok. Bila ditolak, status menjadi Ditolak.</p>
+      {error && <p className="text-sm font-semibold text-danger">{error}</p>}
+      <div className="flex justify-end gap-2">
+        <button className={btn} onClick={onClose}><X size={16} />Tutup</button>
+        <button className={danger} disabled={busy} onClick={() => decide(false)}><UserX size={16} />Tolak</button>
+        <button className={primary} disabled={busy} onClick={() => decide(true)}>{busy ? <><Spinner />Memproses…</> : <><UserCheck size={16} />Setujui</>}</button>
       </div>
     </Modal>
   )
