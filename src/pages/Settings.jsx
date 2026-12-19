@@ -39,7 +39,7 @@ export default function Settings() {
       </form>
       <div className="space-y-3 rounded-xl border border-line bg-white p-5">
         <h2 className="text-lg font-bold">Penerbitan Tagihan</h2>
-        <p className="text-sm text-muted">Tagihan diterbitkan untuk siswa aktif yang telah memiliki kelompok, satu tagihan per siswa setiap bulan. Siswa yang sudah memiliki tagihan pada bulan berjalan tidak diterbitkan ulang. Penerbitan otomatis setiap tanggal 1 memerlukan pg_cron (lihat <code>06_tahap5.sql</code>); tombol ini digunakan untuk penerbitan manual.</p>
+        <p className="text-sm text-muted">Tagihan diterbitkan untuk siswa aktif yang telah memiliki kelompok, satu tagihan per siswa setiap bulan. Siswa yang sudah memiliki tagihan pada bulan berjalan tidak diterbitkan ulang. </p>
         <button className={primary} onClick={issue}><FilePlus size={16} />Terbitkan Tagihan Bulan Ini</button>
       </div>
       <div>
